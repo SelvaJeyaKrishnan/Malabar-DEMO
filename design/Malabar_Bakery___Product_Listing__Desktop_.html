@@ -1,0 +1,811 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malabar Bakery — Product Listing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ebba4334105f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-chocolate': '#2B160F',
+        'warm-cream': '#F7EFE5',
+        'champagne-gold': '#D9AC55',
+        'cocoa-taupe': '#8B7465',
+        'soft-ivory': '#FFF9F0',
+        'warm-ivory': '#F7F1E8',
+        'soft-cream': '#EFE4D5',
+        'chocolate-brown': '#2B1A14',
+        'deep-cocoa': '#40271D',
+        'hero-gold': '#C6A46A',
+        'hero-gold-ink': '#8A661A',
+        'warm-taupe': '#A58C7A',
+        'charcoal': '#292522',
+        'warm-charcoal': '#292522',
+        'white': '#FFFFFF',
+        'primary': '#2B160F',
+        'on-primary': '#FFF9F0',
+        'secondary': '#D9AC55',
+        'on-secondary': '#2B160F',
+        'surface': '#F7EFE5',
+        'on-surface': '#2B160F',
+        'surface-container-low': '#FFF9F0',
+        'surface-container': '#E9E1D8',
+        'on-surface-variant': '#685C58',
+        'outline': '#8B7465',
+        'outline-variant': '#D4C3BE',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['68px', { lineHeight: '74px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '450ms',
+        'image-zoom': '900ms',
+        'surface-enter': '850ms',
+        'clip-reveal': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+        'clip-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'clip-reveal': 'cubic-bezier(0.19, 1, 0.22, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .luxury-card-shadow:hover {
+      box-shadow: 0 24px 48px -16px rgba(43, 26, 20, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-chocolate-brown antialiased selection:bg-hero-gold/30 selection:text-chocolate-brown overflow-x-hidden">
+  <div class="min-h-screen flex flex-col bg-warm-ivory">
+
+    <!-- HEADER (Exact match to approved Homepage Desktop header) -->
+    <header class="sticky top-0 z-40 bg-warm-ivory border-b border-outline-variant/60">
+      <div class="max-w-[1320px] mx-auto px-gutter-xl lg:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-xl">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="inline-flex items-center gap-gutter-md shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-gold">
+          <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-hero-gold shrink-0">
+            <path d="M12 26V5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+            <path d="M12 7C9.5 6.5 8 4.5 8.5 2C11 2.5 12.5 4.5 12 7Z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M12 12C9 11.5 7 9.5 7.5 6.5C10.5 7 12.2 9 12 12Z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M12 12C15 11.5 17 9.5 16.5 6.5C13.5 7 11.8 9 12 12Z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M12 17.5C9 17 7 15 7.5 12C10.5 12.5 12.2 14.5 12 17.5Z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M12 17.5C15 17 17 15 16.5 12C13.5 12.5 11.8 14.5 12 17.5Z" stroke="currentColor" stroke-width="1.2"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase tracking-widest text-chocolate-brown whitespace-nowrap">MALABAR BAKERY</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../homepage-desktop/HomepageDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-warm-charcoal py-gutter-xs border-b border-transparent transition-colors duration-state-change ease-state-change hover:text-chocolate-brown hover:border-hero-gold/60">Home</a>
+          <a href="../homepage-desktop/HomepageDesktop.html#our-story" data-design-text-token="label-md" class="font-label text-label-md uppercase text-warm-charcoal py-gutter-xs border-b border-transparent transition-colors duration-state-change ease-state-change hover:text-chocolate-brown hover:border-hero-gold/60">Our Story</a>
+          <a href="#products-grid" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md uppercase text-chocolate-brown py-gutter-xs border-b border-hero-gold">Products</a>
+          <a href="../homepage-desktop/HomepageDesktop.html#gallery" data-design-text-token="label-md" class="font-label text-label-md uppercase text-warm-charcoal py-gutter-xs border-b border-transparent transition-colors duration-state-change ease-state-change hover:text-chocolate-brown hover:border-hero-gold/60">Gallery</a>
+          <a href="../homepage-desktop/HomepageDesktop.html#contact" data-design-text-token="label-md" class="font-label text-label-md uppercase text-warm-charcoal py-gutter-xs border-b border-transparent transition-colors duration-state-change ease-state-change hover:text-chocolate-brown hover:border-hero-gold/60">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-lg shrink-0">
+          <a href="../search-desktop/SearchDesktop.html" aria-label="Search menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-chocolate-brown transition-colors duration-state-change ease-state-change hover:bg-soft-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search</span>
+          </a>
+
+          <a href="#whatsapp-enquiry" data-component-id="button-whatsapp-header" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-chocolate-brown text-warm-ivory border border-chocolate-brown transition-colors duration-state-change ease-state-change hover:bg-deep-cocoa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+            <span class="material-symbols-outlined text-body-md text-hero-gold" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-warm-ivory whitespace-nowrap">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- LISTING PAGE INTRODUCTION -->
+      <section aria-labelledby="listing-heading" class="bg-soft-cream border-b border-outline-variant/60">
+        <div class="max-w-[1320px] mx-auto px-gutter-xl lg:px-gutter-2xl py-gutter-2xl lg:py-section">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm mb-gutter-lg">
+            <a href="../homepage-desktop/HomepageDesktop.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-chocolate-brown">Home</a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant" aria-hidden="true">/</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-chocolate-brown">Products</span>
+          </nav>
+
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-gutter-md mb-gutter-md">
+              <span class="block w-8 h-px bg-hero-gold" aria-hidden="true"></span>
+              <span data-component-id="listing-eyebrow" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">OUR COLLECTION</span>
+            </div>
+
+            <h1 id="listing-heading" data-component-id="listing-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-chocolate-brown text-balance mb-gutter-md">
+              Discover Something <em class="italic font-medium text-hero-gold-ink">Delicious</em>
+            </h1>
+
+            <p data-component-id="listing-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-warm-charcoal max-w-prose text-pretty">
+              Thoughtfully crafted bakery favourites—from celebration cakes and crisp butter biscuits to freshly baked loaves, savouries, and chilled treats.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY NAVIGATION & PRODUCT DISCOVERY -->
+      <section id="products-grid" aria-label="Product catalogue" class="bg-warm-ivory">
+        <div class="max-w-[1320px] mx-auto px-gutter-xl lg:px-gutter-2xl pt-gutter-2xl pb-section">
+
+          <!-- Category Navigation Header -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Browse by Category</span>
+            </div>
+            <button type="button" data-category-btn="all" class="category-pill active-category-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-sm bg-chocolate-brown text-warm-ivory border border-chocolate-brown transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">All Categories</span>
+            </button>
+          </div>
+
+          <!-- Six Visual Category Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md mb-gutter-2xl">
+            <button type="button" data-category-btn="cakes" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAs6-o-jqgxpz-iP-FMcmdiHQnZlj5qZTq1J7EdsG7buSX0iuwnzqlPb-Et_8wRnQ409XzmSFUSxqel80r0lUJL5oDN6G1Fvn24rVtKD1K6eu1mu-eJNEKYFOMJ0F3A11AcGeI8TMXjqFup8Cbl_yaj0IQ-ap2ds3xHqEQSK0NDBRwoiEX5kGwElYtvEAPO8yNZ6uitJJEQdQZ6ZOc6WfekYpyHN3qg9gLoHt14R1lhVHh3" alt="Cakes" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="51059248f39287e9===../../images/cat_cakes.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Cakes</span>
+              </div>
+            </button>
+
+            <button type="button" data-category-btn="biscuits" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa1R8jwskKehabbctz3tmLKSKIU2_MaS9VMRTd9E-CKXvVCch1UTtHNKIJcz10ZFNhwGsNDs-PWoqMuKlS43m6bIPyxBXHNX7KV5qdO6915v7l_cQbgvR1nGPogGY_rp-wvEpyPaZ4Oxv45inseZfV50sn-5EhA68X0uMPDjTdPnBkHsgK9PAjtaCH298FIfXhdCJ9QsQ1BUJugNr77ZsA-bj7Be5PTnWeU4oMLm5OadlDqwWdmA" alt="Biscuits &amp; Cookies" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="96f5af053bdc275b===../../images/cat_biscuits.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Biscuits &amp; Cookies</span>
+              </div>
+            </button>
+
+            <button type="button" data-category-btn="snacks" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ7DW7lS61zQxEFh5fta0vrMSTlZDzPIN5GGUJx0CHrCup89poQDN-iMNVeUHO2zqmJsjPMkMy0igKJlcgZt-ZdDqkM5xK0cUlJjQVMNR_8KsxO8zb7eZGfX8CXLwBnl1TFECW5zrNAfULtu4Z-z2q_1uMC4PLlqiXZ-SU5_cEFf8m_C-RuTK2D9oZvoHeT7C3srzKJIoUDi3NcLWFvE1bllyRoGz15onVzd_zN-azHqYbAGg" alt="Snacks &amp; Savouries" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="7302086fcbff74b9===../../images/cat_snacks.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Snacks &amp; Savouries</span>
+              </div>
+            </button>
+
+            <button type="button" data-category-btn="bread" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQlLZ5uVkRQ1Qw6jrfhLayhhynybDMLhyj8CCCKb-iVF9aKKTsUu_8VcsZokxgNWLOIbr76rKBpYj1rpY2FzABnaBgnMP4Alek4h5FZsCnabsxgKfCfyd9DPRKUz4urQ8K9xQRuKMYP8mCzKVCx3pBMYH4StSfKi5F46vsz-6144w2TiQvWbn40GzZZwMNgRH9Roa4eZgl60opGmlKPelqdhNndaZMFs3U-XTXi51IdpHC5A" alt="Bread &amp; Buns" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="0a1a373c1acb1910===../../images/cat_bread.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Bread &amp; Buns</span>
+              </div>
+            </button>
+
+            <button type="button" data-category-btn="beverages" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIkYPA1ELQItujQC-Ye84e-eusKiyvj783RBpn9v7IZvKGhDAIJ1WUX7nihAYbqg_ngwNOfZ322DgGPn0BQg0Mw0XYEHlYU7ZC9hxYiiFw3vMXS6swfceAzC9Plmptt7kRTSoBY2NZOoiGjb2c4M8EtmZDm73hnCJf5w-ovl1l5mAy5DiO_G6OtTaaAvj7qbAr00tWDOsOeD9fXySVU8uzBl8yOHjkSAKO9UzsFsjXqHaCWP2LNmNX" alt="Beverages" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="998f5af0e1d870d3===../../images/cat_beverages.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Beverages</span>
+              </div>
+            </button>
+
+            <button type="button" data-category-btn="icecreams" class="category-card group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[4/3] text-left transition-colors duration-state-change ease-state-change hover:border-hero-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdTo57zGM7xpZf9y81Pi9fUofoa5buMT6VGIZWa2c63cfJSdqyD0XPB3WcO_BD6KN9HjqDWNLtUx5j27MVGUu717I6rfwC8EVZNgDbb7NjkPpqNtsRzsq5p0yNltioDo6eZqTXhu7Wv60j4nSL6a7PMP50kkWtF_5WUXKim239-yR5GxhHk5ciI_oJ_Y9DsLFDC36wS2263YuOEwXrF6BWkS5MTDJO7kYXhVN2J0C78rXqW5MShGiC" alt="Ice Creams" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="1274307bc2214d7f===../../images/cat_icecreams.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/70 to-deep-chocolate/15"></div>
+              <div class="relative z-10 p-gutter-md w-full">
+                <span data-design-text-token="body-md" class="font-body text-body-md uppercase tracking-wider text-soft-ivory block">Ice Creams</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- PRODUCT DISCOVERY TOOLBAR -->
+          <div class="border-y border-outline-variant/60 py-gutter-md mb-gutter-2xl flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <p id="product-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+                Showing 9 of 12 items
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- Search Input -->
+              <div class="relative">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-variant absolute left-gutter-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="toolbar-search" type="search" aria-label="Search products" placeholder="Search delights..." data-design-text-token="body-md" class="font-body text-body-md pl-gutter-xl pr-gutter-md py-gutter-xs rounded-sm bg-warm-ivory border border-outline-variant text-chocolate-brown placeholder:text-on-surface-variant focus:border-hero-gold focus:ring-0">
+              </div>
+
+              <!-- Category Filter -->
+              <select id="filter-category" aria-label="Filter by category" data-design-text-token="body-md" class="font-body text-body-md pl-gutter-md pr-gutter-xl py-gutter-xs rounded-sm bg-warm-ivory border border-outline-variant text-chocolate-brown focus:border-hero-gold focus:ring-0">
+                <option value="all">Category: All</option>
+                <option value="cakes">Cakes</option>
+                <option value="biscuits">Biscuits &amp; Cookies</option>
+                <option value="snacks">Snacks &amp; Savouries</option>
+                <option value="bread">Bread &amp; Buns</option>
+                <option value="beverages">Beverages</option>
+                <option value="icecreams">Ice Creams</option>
+              </select>
+
+              <!-- Availability Filter -->
+              <select id="filter-availability" aria-label="Filter by availability" data-design-text-token="body-md" class="font-body text-body-md pl-gutter-md pr-gutter-xl py-gutter-xs rounded-sm bg-warm-ivory border border-outline-variant text-chocolate-brown focus:border-hero-gold focus:ring-0">
+                <option value="all">Availability: All</option>
+                <option value="today">Available Today</option>
+                <option value="preorder">Pre-Order</option>
+              </select>
+
+              <!-- Sort By -->
+              <select id="sort-products" aria-label="Sort products" data-design-text-token="body-md" class="font-body text-body-md pl-gutter-md pr-gutter-xl py-gutter-xs rounded-sm bg-warm-ivory border border-outline-variant text-chocolate-brown focus:border-hero-gold focus:ring-0">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PRODUCT GRID (3-column editorial grid matching Homepage Desktop) -->
+          <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+            <!-- 1. Chocolate Truffle Cake -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="cakes" data-availability="today" data-price="850" data-order="1" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa21L6lDmXd87EA_PTWrCQsHLmehHgw199S3dbvTbu7XBE9FOj-hPkpjxW2_lhMl2qbsJIF5soM45aASkcDJ7ehAbv71sRD6UMMBwyaxrhOhLKFP7-8KhZwRV8Pae2u-tKZg4ms_2NuJUzA7Wppy3IGaSLomZrI_RqArpo8VFcKVNyEEXC9shB_5ZYWkWGvaBIjemBwLDyAgMjy-4f41L6VNzn54uSh_7bNBCbMYH-HSW0MVfe4XdVi-sVHg" alt="Chocolate Truffle Cake" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="bff50b56ed65c46f===../../images/prod_truffle_cake.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">From ₹850</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Chocolate Truffle Cake</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Velvety dark chocolate sponge layered with silky ganache.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Black Forest Cake -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="cakes" data-availability="today" data-price="1100" data-order="2" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJJI_HI2GbqAGJvphfGGUw8-igkBJYCoeHxLu0zT5JQbUZ3gPi43HH3Cg0PJ_1VTaV7TWy9PtKRY1HsiqI3-MmsTmr3d-TQSUEoDV_qbXCUzyVzBJFzFqG-RNu-9eMPBYcwqpvqH81kE-N0bFB9CH0p9BrrTk6u_ROfhPFruvfXgjo88OuUHZkAT0Po6u3cKBWfml1LRh1z7ByjbRkk1D-8r0hKAYtHG30c6e95QzFPJHqrhh50c6Z6dgUJA" alt="Black Forest Cake" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="3f6e819723c8680e===../../images/prod_black_forest.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹1,100</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Black Forest Cake</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Classic cocoa sponge, whipped cream, and dark cherries.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Red Velvet Cake -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="cakes" data-availability="preorder" data-price="1350" data-order="3" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3TShGZhhpmNRwVW4aEj2Xk1xxcbsnKn3xzT64n1USlZEiewu7MPxMvmHDfYzEkwRUyIjh0oDwhKyrR2_zqLnHi1ttGLak9wiFRSsdICySQlh9Fd0AYiduYIhSlFEil42FlcLXmkXTTJgm45KAz3J8ewQZCgIBgn1PdZQkI8FaisSpoKLSilBquh6R_Buzf-EEvmXdq4GCDRal8gdA4vylcwRZTCcmNJruh-9ypPB0Q-Tf_9AR3_Qy1oI" alt="Red Velvet Cake" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="0796fc90f4ef49df===../../images/prod_red_velvet.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-hero-gold-ink">Pre-Order</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹1,350</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Red Velvet Cake</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Tender crimson crumb paired with smooth cream cheese frosting.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Butter Cookies -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="biscuits" data-availability="today" data-price="380" data-order="4" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMVWpVhUvoZ0DRYyehyOOV-bjejs26n0UtsGbWCoPyAWeKouzQZx80tIw6vBeXE9QFXIfEBYMTHlsJideI4bj7d4Y2p5Db7w1zX4RmAI9asYANtvkaTgjdTcEZ8SOCiojNqnEMlzgsQZbArHgbrJl4f2z8zugPLvf5GbQk9FuMh9EgmQlmr-RzSTMq7Esvfnp86LkO2fLWOSedxWPlMbciBN9MjYb8_I8ZvdMAzZqKJXOY7Z8jYX0wlRpwIj8g" alt="Butter Cookies" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="5fde37f819421ee1===../../images/prod_butter_cookies.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹380</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Butter Cookies</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Crisp, melt-in-the-mouth fluted butter biscuits baked golden.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Chocolate Brownies -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="cakes" data-availability="today" data-price="450" data-order="5" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY5WMt1dri9I0tf4Lhxu0FM2IgiqoCPgWCZtSmF6r3Nw1UbPLU2T0cG7sScW66F4KVCj96ScCjGYg1Ey7X0NCDzRQwe3yhw0g_QonrtU5SWBru65BCajB6_3xzkTBabqv1FVM3ln9MpsPEIXKyxB4TnL6yk8r3aw4mjrhTPYCN4nOvd9mPjwWmQaULF9GCZSFJgXf2iZ7qTCWYuNqSlSkmnmqffb3WAIrKDHCnUcT-Wv5kwdPNcIc" alt="Chocolate Brownies" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="5ecd7ab5579ff8c9===../../images/prod_brownies.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹450</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Chocolate Brownies</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Rich, fudgy dark chocolate squares with a delicate crackled top.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Fresh Cream Buns -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="bread" data-availability="today" data-price="180" data-order="6" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTXKWjlRwjyFYx8vHCA47iUnIoY2rjK0I5xHPFXY2rs2FfaBHTFZHBeEaIpmRkKp2l5uCjYPC_QkSzw24YH69KY5CEDmrlOZyo6F32BOJlcpo2X4GwvWf42T7eDRk2PVaQVYpIeaxVsZ5kSKv4cT-wLwaNqv0ZfJi6vV20GYWUdNskyRUxC043xzRCPXk8rQyp7dYACFN77o6GC-r6A6itpqCld534JvbVDBQQxnC8cy7UB3_s92kWPA" alt="Fresh Cream Buns" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="5b2f30e002934515===../../images/prod_cream_buns.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹180</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Fresh Cream Buns</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Soft, pillowy brioche buns filled with lightly whipped vanilla cream.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Country Sourdough Loaf -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="bread" data-availability="today" data-price="320" data-order="7" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_cPreYeeKtVHiLuiqnIWxCQFxVb8HHBFPS4HHoPQcW-UlPGr7ryFa0vR2LoLTKqlzluned3njxOfj60DNi16VyP5urKhW13rw4i92ofTY7gx_9KtCWoRY6MkNJZl9JTyuDsM7z2TajeS_YSy81r_kYYDKLt_frMAkU7jZQwmfTUQAdpKNDifIbAgezPP5X-GwN4d0bgMncomhAOaHPVbhLp_4kIzFhFLFfwlIg92g96c3Qme3D0KUnJqMXxg_" alt="Country Sourdough Loaf" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="6388455403f2bf41===../../images/prod_sourdough_loaf.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹320</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Country Sourdough Loaf</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Slow-fermented hearth boule with a caramelised crust and open crumb.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. Flaky Butter Croissants -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="snacks" data-availability="today" data-price="240" data-order="8" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbhrNBBNHblNhlGwXID7J6wqDKZccxYIQCRnU_XmQPdO2lKYuFINXffqGmxoHyA4stss1GRYVvNTzjIP1fsnc-Q2-_lK0kL97jdQ60p5E-NoizBE8Hko57qNeI7plQWov-PKD-SwSSc7mis8SJJX1b9oY_H7rfSOAgIS2x_9NuayurHGgCdYZ_Rrg4u_bYI1uskzxZjveF-3oVJH0h981q9Dm1p4Y-xTqB19EnPpAM2zpjF6kiyMzjaG7slAXR2Jo" alt="Flaky Butter Croissants" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="98cb548589797199===../../images/prod_butter_croissant.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹240</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Flaky Butter Croissants</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Hand-laminated golden pastry layers baked crisp every morning.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Iced Espresso Latte -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="beverages" data-availability="today" data-price="220" data-order="9" class="product-item luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCPf0sNJeODzxBYwOqNaHYn6QtJw8fAYGu51qnr72GcLpJV5_96dQMNrqA6-deipl95i7THrB88go_ifHA1LaCEdOcdWFCkRFXawwaH2CgEp46pDpVItbT6Yuj11zLUmE4LtMUdji6SOgyn5Pvl_e9qoh-TMrMNZgeTEcUCQub9Tpq9aK2a6O19pbPzIrZR-uu99mvpTEQVHp4wXrl5lfuNRgYxM8Vh_oS7xXV2xBth-0_01cRrZmx_Nk" alt="Iced Espresso Latte" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="c20135aa71ec477a===../../images/prod_iced_latte.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹220</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Iced Espresso Latte</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Double-shot roasted espresso poured over chilled milk and ice.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Vanilla & Cocoa Gelato (revealed on Load More) -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="icecreams" data-availability="today" data-price="260" data-order="10" class="product-item hidden luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9NP3dyGJ0Ns37LI3DZa35QHVUfr2CTN6ElxDIVxYROKzmr4vhcjUNJTM2-9QOsJFXWtFuFlC2Z_xx0Jcm6piriTPmWjK5DKqNWBVoSA865BuHN4DKCIGup67LXaPZ7QjF-u5BxXw0Cto-CIw2wMq7MJmlqz5T1whvOKaJ8LJkgngq4dRhYcLIKbA4bir6_ZK3-A1o3F0lrQ9WefOeSDj2xsqxhuv-7Mk7R45JaFPWwRdoJmxCJYAzsfIsAxAo" alt="Vanilla &amp; Cocoa Gelato" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="352efdf2b8f4f3d8===../../images/prod_vanilla_gelato.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹260</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Vanilla &amp; Cocoa Gelato</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Small-batch vanilla bean and dark chocolate gelato with crisp tuile.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. Pistachio Butter Sables (revealed on Load More) -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="biscuits" data-availability="preorder" data-price="420" data-order="11" class="product-item hidden luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa1R8jwskKehabbctz3tmLKSKIU2_MaS9VMRTd9E-CKXvVCch1UTtHNKIJcz10ZFNhwGsNDs-PWoqMuKlS43m6bIPyxBXHNX7KV5qdO6915v7l_cQbgvR1nGPogGY_rp-wvEpyPaZ4Oxv45inseZfV50sn-5EhA68X0uMPDjTdPnBkHsgK9PAjtaCH298FIfXhdCJ9QsQ1BUJugNr77ZsA-bj7Be5PTnWeU4oMLm5OadlDqwWdmA" alt="Pistachio Butter Sables" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="96f5af053bdc275b===../../images/cat_biscuits.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-hero-gold-ink">Pre-Order</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹420</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Pistachio Butter Sables</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Delicate shortbread rounds finished with roasted crushed pistachios.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12. Spiced Herb Savoury Puffs (revealed on Load More) -->
+            <article data-component-id="card-product" data-component-type="card" data-component-variant="elevated" data-category="snacks" data-availability="today" data-price="160" data-order="12" class="product-item hidden luxury-card-shadow group flex flex-col bg-warm-ivory border border-outline-variant/60 rounded-sm overflow-hidden transition-colors duration-state-change ease-state-change hover:border-hero-gold">
+              <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block relative overflow-hidden aspect-[4/3] bg-soft-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ7DW7lS61zQxEFh5fta0vrMSTlZDzPIN5GGUJx0CHrCup89poQDN-iMNVeUHO2zqmJsjPMkMy0igKJlcgZt-ZdDqkM5xK0cUlJjQVMNR_8KsxO8zb7eZGfX8CXLwBnl1TFECW5zrNAfULtu4Z-z2q_1uMC4PLlqiXZ-SU5_cEFf8m_C-RuTK2D9oZvoHeT7C3srzKJIoUDi3NcLWFvE1bllyRoGz15onVzd_zN-azHqYbAGg" alt="Spiced Herb Savoury Puffs" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="7302086fcbff74b9===../../images/cat_snacks.jpg">
+              </a>
+              <div class="flex-1 flex flex-col justify-between p-gutter-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-cocoa">Available Today</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-chocolate-brown tabular-nums shrink-0">₹160</span>
+                  </div>
+                  <a href="../product-detail-desktop/ProductDetailDesktop.html" class="block hover:text-deep-cocoa transition-colors">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">Spiced Herb Savoury Puffs</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal">Crisp, golden puff pastry twists seasoned with Malabar herbs.</p>
+                </div>
+                <div class="mt-gutter-lg pt-gutter-md border-t border-outline-variant/50">
+                  <a href="#whatsapp-enquiry" class="inline-flex items-center justify-between w-full text-chocolate-brown hover:text-deep-cocoa">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Enquire on WhatsApp</span>
+                    <span class="material-symbols-outlined text-body-lg text-hero-gold-ink transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty State (hidden by default) -->
+          <div id="empty-state" class="hidden py-gutter-2xl text-center border border-outline-variant/60 rounded-sm bg-soft-cream/50 mt-gutter-xl">
+            <p data-design-text-token="title-lg" class="font-title text-title-lg text-chocolate-brown mb-gutter-xs">No matching bakery items found</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-charcoal mb-gutter-lg">Try clearing your search or selecting another category.</p>
+            <button type="button" id="reset-filters-btn" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm rounded-sm bg-chocolate-brown text-warm-ivory">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Reset Filters</span>
+            </button>
+          </div>
+
+          <!-- PAGINATION / LOAD MORE -->
+          <div id="load-more-wrap" class="mt-gutter-2xl pt-gutter-xl border-t border-outline-variant/60 flex flex-col items-center gap-gutter-md">
+            <p id="load-more-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Viewing 9 of 12 bakery delights
+            </p>
+            <button type="button" id="load-more-btn" data-component-id="hero-cta-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-warm-ivory text-chocolate-brown border border-chocolate-brown/40 transition-colors duration-state-change ease-state-change hover:border-chocolate-brown hover:bg-soft-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-chocolate-brown">Load More</span>
+              <span class="material-symbols-outlined text-body-lg text-hero-gold-ink" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (Exact match to approved Homepage Desktop footer) -->
+    <footer id="whatsapp-enquiry" class="bg-chocolate-brown text-warm-ivory border-t border-hero-gold/30">
+      <div class="max-w-[1320px] mx-auto px-gutter-xl lg:px-gutter-2xl py-gutter-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-warm-ivory/15">
+          <div class="md:col-span-4">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase tracking-widest text-warm-ivory block mb-gutter-md">MALABAR BAKERY</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/80 max-w-xs">
+              Artisan patisserie and everyday bakery delights, crafted with care for every celebration and quiet moment.
+            </p>
+          </div>
+
+          <div class="md:col-span-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase text-hero-gold mb-gutter-md">Navigation</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="../homepage-desktop/HomepageDesktop.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Home</a></li>
+              <li><a href="../homepage-desktop/HomepageDesktop.html#our-story" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Our Story</a></li>
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Products</a></li>
+              <li><a href="../homepage-desktop/HomepageDesktop.html#gallery" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Gallery</a></li>
+              <li><a href="../homepage-desktop/HomepageDesktop.html#contact" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase text-hero-gold mb-gutter-md">Categories</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Cakes</a></li>
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Biscuits &amp; Cookies</a></li>
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Snacks &amp; Savouries</a></li>
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Bread &amp; Buns</a></li>
+              <li><a href="#products-grid" data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory">Beverages &amp; Ice Creams</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase text-hero-gold mb-gutter-md">Contact</h3>
+            <ul class="flex flex-col gap-gutter-sm text-warm-ivory/85">
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">[Bakery Street Address, City]</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">[+91 00000 00000]</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">[Daily · 08:00 AM – 09:00 PM]</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/75">© 2026 Malabar Bakery. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/75">[Instagram]</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/75">[WhatsApp]</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('catalog-grid');
+      const items = Array.from(document.querySelectorAll('.product-item'));
+      const categoryButtons = Array.from(document.querySelectorAll('[data-category-btn]'));
+      const categorySelect = document.getElementById('filter-category');
+      const availabilitySelect = document.getElementById('filter-availability');
+      const sortSelect = document.getElementById('sort-products');
+      const searchInput = document.getElementById('toolbar-search');
+      const productCountEl = document.getElementById('product-count');
+      const loadMoreWrap = document.getElementById('load-more-wrap');
+      const loadMoreCaption = document.getElementById('load-more-caption');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const emptyState = document.getElementById('empty-state');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+      const validCategories = ['all', 'cakes', 'biscuits', 'snacks', 'bread', 'beverages', 'icecreams'];
+      const urlCat = new URLSearchParams(window.location.search).get('category');
+      let activeCategory = validCategories.includes(urlCat) ? urlCat : 'all';
+      let showAllItems = false;
+
+      function syncCategoryUI() {
+        categorySelect.value = activeCategory;
+        categoryButtons.forEach((btn) => {
+          const val = btn.getAttribute('data-category-btn');
+          const isMatch = val === activeCategory;
+          if (btn.classList.contains('category-pill')) {
+            btn.classList.toggle('bg-chocolate-brown', isMatch);
+            btn.classList.toggle('text-warm-ivory', isMatch);
+            btn.classList.toggle('border-chocolate-brown', isMatch);
+            btn.classList.toggle('bg-warm-ivory', !isMatch);
+            btn.classList.toggle('text-chocolate-brown', !isMatch);
+            btn.classList.toggle('border-outline-variant', !isMatch);
+          } else {
+            btn.classList.toggle('border-hero-gold', isMatch);
+            btn.classList.toggle('ring-2', isMatch);
+            btn.classList.toggle('ring-hero-gold', isMatch);
+            btn.classList.toggle('border-outline-variant/50', !isMatch);
+          }
+        });
+      }
+
+      function applyFiltersAndSort() {
+        const availability = availabilitySelect.value;
+        const sortBy = sortSelect.value;
+        const query = searchInput.value.trim().toLowerCase();
+
+        const sorted = [...items].sort((a, b) => {
+          const priceA = Number(a.getAttribute('data-price'));
+          const priceB = Number(b.getAttribute('data-price'));
+          const orderA = Number(a.getAttribute('data-order'));
+          const orderB = Number(b.getAttribute('data-order'));
+          if (sortBy === 'price-asc') return priceA - priceB;
+          if (sortBy === 'price-desc') return priceB - priceA;
+          return orderA - orderB;
+        });
+
+        sorted.forEach((el) => grid.appendChild(el));
+
+        const matched = sorted.filter((el) => {
+          const catMatch = activeCategory === 'all' || el.getAttribute('data-category') === activeCategory;
+          const availMatch = availability === 'all' || el.getAttribute('data-availability') === availability;
+          const text = el.textContent.toLowerCase();
+          const searchMatch = !query || text.includes(query);
+          return catMatch && availMatch && searchMatch;
+        });
+
+        const limit = showAllItems || activeCategory !== 'all' || availability !== 'all' || query ? matched.length : 9;
+        let visibleCount = 0;
+
+        sorted.forEach((el) => {
+          const idx = matched.indexOf(el);
+          const shouldShow = idx !== -1 && idx < limit;
+          el.classList.toggle('hidden', !shouldShow);
+          if (shouldShow) visibleCount++;
+        });
+
+        productCountEl.textContent = `Showing ${visibleCount} of ${matched.length} items`;
+        emptyState.classList.toggle('hidden', matched.length > 0);
+        grid.classList.toggle('hidden', matched.length === 0);
+
+        const hasMore = visibleCount < matched.length;
+        loadMoreWrap.classList.toggle('hidden', matched.length === 0 || !hasMore);
+        if (hasMore) {
+          loadMoreCaption.textContent = `Viewing ${visibleCount} of ${matched.length} bakery delights`;
+        }
+      }
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category-btn');
+          syncCategoryUI();
+          applyFiltersAndSort();
+        });
+      });
+
+      categorySelect.addEventListener('change', () => {
+        activeCategory = categorySelect.value;
+        syncCategoryUI();
+        applyFiltersAndSort();
+      });
+
+      availabilitySelect.addEventListener('change', applyFiltersAndSort);
+      sortSelect.addEventListener('change', applyFiltersAndSort);
+      searchInput.addEventListener('input', applyFiltersAndSort);
+
+      loadMoreBtn.addEventListener('click', () => {
+        showAllItems = true;
+        applyFiltersAndSort();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        availabilitySelect.value = 'all';
+        sortSelect.value = 'featured';
+        searchInput.value = '';
+        showAllItems = false;
+        syncCategoryUI();
+        applyFiltersAndSort();
+      });
+
+      syncCategoryUI();
+      applyFiltersAndSort();
+    })();
+  </script>
+
+
+</body></html>

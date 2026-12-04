@@ -1,0 +1,6 @@
+{
+  "name": "Malabar Bakery",
+  "description": "Artisan patisserie and luxury bakery storefront featuring curated celebration cakes, butter biscuits, breads, savouries, beverages, and bespoke WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

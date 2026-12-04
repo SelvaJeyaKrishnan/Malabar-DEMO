@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malabar Bakery — Luxury Category Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ebba4334105f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-chocolate': '#2B160F',
+        'warm-cream': '#F7EFE5',
+        'champagne-gold': '#D9AC55',
+        'cocoa-taupe': '#8B7465',
+        'soft-ivory': '#FFF9F0',
+        'warm-ivory': '#F7F1E8',
+        'soft-cream': '#EFE4D5',
+        'chocolate-brown': '#2B1A14',
+        'deep-cocoa': '#40271D',
+        'hero-gold': '#C6A46A',
+        'hero-gold-ink': '#8A661A',
+        'warm-taupe': '#A58C7A',
+        'charcoal': '#292522',
+        'warm-charcoal': '#292522',
+        'white': '#FFFFFF',
+        'primary': '#2B160F',
+        'on-primary': '#FFF9F0',
+        'secondary': '#D9AC55',
+        'on-secondary': '#2B160F',
+        'surface': '#F7EFE5',
+        'on-surface': '#2B160F',
+        'surface-container-low': '#FFF9F0',
+        'surface-container': '#E9E1D8',
+        'on-surface-variant': '#685C58',
+        'outline': '#8B7465',
+        'outline-variant': '#D4C3BE',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['68px', { lineHeight: '74px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '450ms',
+        'image-zoom': '900ms',
+        'surface-enter': '850ms',
+        'clip-reveal': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+        'clip-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'clip-reveal': 'cubic-bezier(0.19, 1, 0.22, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes eyebrowReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes headlineRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes imageClipReveal {
+      from {
+        opacity: 0;
+        clip-path: inset(12% 0 0 0);
+        transform: scale(1.06);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cardRise {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-eyebrow { animation: eyebrowReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .anim-headline { animation: headlineRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .anim-description { animation: fadeSoft 850ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
+    .anim-card { animation: cardRise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-img-clip { animation: imageClipReveal 1100ms cubic-bezier(0.19, 1, 0.22, 1) both; }
+
+    .anim-delay-1 { animation-delay: 240ms; }
+    .anim-delay-2 { animation-delay: 360ms; }
+    .anim-delay-3 { animation-delay: 480ms; }
+    .anim-delay-4 { animation-delay: 600ms; }
+    .anim-delay-5 { animation-delay: 720ms; }
+    .anim-delay-6 { animation-delay: 840ms; }
+
+    /* Replayable state */
+    .is-replaying .anim-eyebrow,
+    .is-replaying .anim-headline,
+    .is-replaying .anim-description,
+    .is-replaying .anim-card,
+    .is-replaying .anim-img-clip {
+      animation: none !important;
+      opacity: 0;
+    }
+
+    .luxury-card-shadow:hover,
+    .luxury-card-shadow.is-hovered {
+      box-shadow: 0 28px 56px -16px rgba(43, 22, 15, 0.28);
+    }
+
+    /* Simulated hover state for interaction-state preview */
+    .preview-hover-active .hover-zoom-target {
+      transform: scale(1.05);
+    }
+    .preview-hover-active .hover-scrim-target {
+      opacity: 1;
+    }
+    .preview-hover-active .hover-title-target {
+      transform: translateY(-6px);
+    }
+    .preview-hover-active .hover-arrow-target {
+      background-color: #D9AC55;
+      color: #2B160F;
+      transform: translateX(4px);
+    }
+    .preview-hover-active .hover-frame-target {
+      border-color: rgba(217, 172, 85, 0.85);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-eyebrow,
+      .anim-headline,
+      .anim-description,
+      .anim-card,
+      .anim-img-clip {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-chocolate-brown antialiased selection:bg-hero-gold/30 selection:text-chocolate-brown overflow-x-hidden">
+  <main class="min-h-screen bg-warm-ivory">
+    <section id="showcase-section" aria-labelledby="collection-heading" class="max-w-[1320px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-gutter-2xl py-gutter-2xl lg:py-section">
+      <!-- Editorial Section Introduction -->
+      <header class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-xl mb-gutter-2xl pb-gutter-xl border-b border-outline-variant/60">
+        <div class="max-w-3xl">
+          <div class="anim-eyebrow flex items-center gap-gutter-md mb-gutter-md">
+            <span class="block w-8 h-px bg-champagne-gold" aria-hidden="true"></span>
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">EXPLORE OUR COLLECTION</span>
+          </div>
+
+          <h2 id="collection-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="anim-headline font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance mb-gutter-lg">Something <em class="italic font-medium text-deep-chocolate">Delightful</em> for Every Craving</h2>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="anim-description font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">Explore our carefully prepared bakery favourites, made to bring a little more sweetness to every day.</p>
+        </div>
+
+        <!-- Subtle Editorial Motion Replay Control -->
+        <div class="anim-description flex items-center gap-gutter-md shrink-0">
+          <button id="replay-entrance-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+            <span class="material-symbols-outlined text-body-md text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:-rotate-45" aria-hidden="true">refresh</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm uppercase tracking-wider text-on-surface">Replay Entrance</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Six Premium Category Cards: 3-Column, 2-Row Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg lg:gap-gutter-xl items-start">
+
+        <!-- 1. CAKES (Primary Visual Prominence — Signature Double Champagne-Gold Frame) -->
+        <a href="#cakes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.018" class="anim-card anim-delay-1 luxury-card-shadow group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-champagne-gold/60 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.35]">
+          <div class="anim-img-clip anim-delay-1 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAs6-o-jqgxpz-iP-FMcmdiHQnZlj5qZTq1J7EdsG7buSX0iuwnzqlPb-Et_8wRnQ409XzmSFUSxqel80r0lUJL5oDN6G1Fvn24rVtKD1K6eu1mu-eJNEKYFOMJ0F3A11AcGeI8TMXjqFup8Cbl_yaj0IQ-ap2ds3xHqEQSK0NDBRwoiEX5kGwElYtvEAPO8yNZ6uitJJEQdQZ6ZOc6WfekYpyHN3qg9gLoHt14R1lhVHh3" alt="Dark chocolate ganache celebration cake with gold leaf and fresh figs" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="51059248f39287e9===../../images/cat_cakes.jpg">
+          </div>
+          <!-- Concentrated lower scrim so upper photography stays luminous -->
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Inner Champagne Gold Frame -->
+          <div class="absolute inset-gutter-md border border-champagne-gold/35 pointer-events-none transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/90"></div>
+
+          <!-- Top Signature Badge -->
+          <div class="relative z-10 flex items-center justify-end p-gutter-xl">
+            <span data-design-text-token="body-sm" class="font-display italic text-body-sm px-gutter-md py-gutter-xs rounded-sm bg-deep-chocolate/90 border border-champagne-gold/60 text-champagne-gold transition-colors duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate">Signature</span>
+          </div>
+
+          <!-- Bottom Content -->
+          <div class="relative z-10 p-gutter-xl text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase tracking-wider text-soft-ivory">CAKES</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory max-w-[28ch]">Rich, beautifully crafted cakes.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-champagne-gold/45 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-champagne-gold/75 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. BISCUITS & COOKIES (Hover: Expanding Gold Center Hairline Rule) -->
+        <a href="#biscuits-cookies" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.028" class="anim-card anim-delay-2 luxury-card-shadow group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.1] lg:mt-gutter-xl">
+          <div class="anim-img-clip anim-delay-2 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa1R8jwskKehabbctz3tmLKSKIU2_MaS9VMRTd9E-CKXvVCch1UTtHNKIJcz10ZFNhwGsNDs-PWoqMuKlS43m6bIPyxBXHNX7KV5qdO6915v7l_cQbgvR1nGPogGY_rp-wvEpyPaZ4Oxv45inseZfV50sn-5EhA68X0uMPDjTdPnBkHsgK9PAjtaCH298FIfXhdCJ9QsQ1BUJugNr77ZsA-bj7Be5PTnWeU4oMLm5OadlDqwWdmA" alt="Artisanal butter sables and pistachio dark chocolate biscuits" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="96f5af053bdc275b===../../images/cat_biscuits.jpg">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Expanding Top Champagne Gold Rule -->
+          <div class="absolute top-0 inset-x-gutter-lg h-px bg-champagne-gold scale-x-0 origin-center transition-transform duration-state-change ease-state-change group-hover:scale-x-100"></div>
+
+          <div class="relative z-10 p-gutter-lg text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">BISCUITS &amp; COOKIES</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory">Little moments of homemade happiness.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-soft-ivory/25 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. SNACKS & SAVOURIES (Hover: Architectural Corner Brackets Reveal) -->
+        <a href="#snacks-savouries" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.022" class="anim-card anim-delay-3 luxury-card-shadow group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.1] lg:mt-gutter-md">
+          <div class="anim-img-clip anim-delay-3 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ7DW7lS61zQxEFh5fta0vrMSTlZDzPIN5GGUJx0CHrCup89poQDN-iMNVeUHO2zqmJsjPMkMy0igKJlcgZt-ZdDqkM5xK0cUlJjQVMNR_8KsxO8zb7eZGfX8CXLwBnl1TFECW5zrNAfULtu4Z-z2q_1uMC4PLlqiXZ-SU5_cEFf8m_C-RuTK2D9oZvoHeT7C3srzKJIoUDi3NcLWFvE1bllyRoGz15onVzd_zN-azHqYbAGg" alt="Flaky golden puff pastry twists and artisanal savoury galettes" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="7302086fcbff74b9===../../images/cat_snacks.jpg">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Corner Brackets -->
+          <span class="absolute top-gutter-md left-gutter-md w-5 h-5 border-t border-l border-champagne-gold opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100 pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute top-gutter-md right-gutter-md w-5 h-5 border-t border-r border-champagne-gold opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100 pointer-events-none" aria-hidden="true"></span>
+
+          <div class="relative z-10 p-gutter-lg text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">SNACKS &amp; SAVOURIES</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory">Crispy, flavourful and freshly prepared.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-soft-ivory/25 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. BREAD & BUNS (Hover: Warm Bottom-Up Gold Border Accent) -->
+        <a href="#bread-buns" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.018" class="anim-card anim-delay-4 luxury-card-shadow group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.1]">
+          <div class="anim-img-clip anim-delay-4 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQlLZ5uVkRQ1Qw6jrfhLayhhynybDMLhyj8CCCKb-iVF9aKKTsUu_8VcsZokxgNWLOIbr76rKBpYj1rpY2FzABnaBgnMP4Alek4h5FZsCnabsxgKfCfyd9DPRKUz4urQ8K9xQRuKMYP8mCzKVCx3pBMYH4StSfKi5F46vsz-6144w2TiQvWbn40GzZZwMNgRH9Roa4eZgl60opGmlKPelqdhNndaZMFs3U-XTXi51IdpHC5A" alt="Crusty sourdough boules and golden brioche buns on warm linen" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="0a1a373c1acb1910===../../images/cat_bread.jpg">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Bottom Champagne Gold Bar -->
+          <div class="absolute bottom-0 inset-x-0 h-1 bg-champagne-gold scale-x-0 origin-left transition-transform duration-state-change ease-state-change group-hover:scale-x-100"></div>
+
+          <div class="relative z-10 p-gutter-lg text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">BREAD &amp; BUNS</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory">Freshly baked everyday favourites.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-soft-ivory/25 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5. BEVERAGES (Hover: Vertical Left Champagne-Gold Editorial Line) -->
+        <a href="#beverages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.028" class="anim-card anim-delay-5 luxury-card-shadow group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.1] lg:mt-gutter-xl">
+          <div class="anim-img-clip anim-delay-5 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIkYPA1ELQItujQC-Ye84e-eusKiyvj783RBpn9v7IZvKGhDAIJ1WUX7nihAYbqg_ngwNOfZ322DgGPn0BQg0Mw0XYEHlYU7ZC9hxYiiFw3vMXS6swfceAzC9Plmptt7kRTSoBY2NZOoiGjb2c4M8EtmZDm73hnCJf5w-ovl1l5mAy5DiO_G6OtTaaAvj7qbAr00tWDOsOeD9fXySVU8uzBl8yOHjkSAKO9UzsFsjXqHaCWP2LNmNX" alt="Artisanal iced latte and velvety hot chocolate in fluted crystal glassware" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="998f5af0e1d870d3===../../images/cat_beverages.jpg">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Vertical Left Champagne Gold Accent -->
+          <div class="absolute inset-y-gutter-lg left-gutter-md w-px bg-champagne-gold scale-y-0 origin-bottom transition-transform duration-state-change ease-state-change group-hover:scale-y-100"></div>
+
+          <div class="relative z-10 p-gutter-lg text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">BEVERAGES</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory">A refreshing moment in every sip.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-soft-ivory/25 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 6. ICE CREAMS (Hover: Inset Champagne-Gold Frame Reveal) -->
+        <a href="#ice-creams" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-parallax-speed="0.022" class="anim-card anim-delay-6 luxury-card-shadow group relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 transition-all duration-state-change ease-state-change hover:border-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold aspect-[3/4.1] lg:mt-gutter-md">
+          <div class="anim-img-clip anim-delay-6 absolute inset-0 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdTo57zGM7xpZf9y81Pi9fUofoa5buMT6VGIZWa2c63cfJSdqyD0XPB3WcO_BD6KN9HjqDWNLtUx5j27MVGUu717I6rfwC8EVZNgDbb7NjkPpqNtsRzsq5p0yNltioDo6eZqTXhu7Wv60j4nSL6a7PMP50kkWtF_5WUXKim239-yR5GxhHk5ciI_oJ_Y9DsLFDC36wS2263YuOEwXrF6BWkS5MTDJO7kYXhVN2J0C78rXqW5MShGiC" alt="Artisanal Madagascar vanilla and dark chocolate gelato in a silver coupe" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="1274307bc2214d7f===../../images/cat_icecreams.jpg">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+          <div class="absolute inset-0 bg-deep-chocolate/25 opacity-0 transition-opacity duration-state-change ease-state-change group-hover:opacity-100"></div>
+
+          <!-- Inset Frame on Hover -->
+          <div class="absolute inset-gutter-sm border border-champagne-gold/0 pointer-events-none transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/70"></div>
+
+          <div class="relative z-10 p-gutter-lg text-soft-ivory">
+            <header class="transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">ICE CREAMS</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-ivory/90 mt-gutter-sm transition-colors duration-state-change ease-state-change group-hover:text-soft-ivory">A little scoop of happiness.</p>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-soft-ivory/25 flex items-center justify-between transition-colors duration-state-change ease-state-change group-hover:border-champagne-gold/80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold transition-transform duration-state-change ease-state-change group-hover:translate-x-1">Explore</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold transition-all duration-state-change ease-state-change group-hover:bg-champagne-gold group-hover:text-deep-chocolate group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Interaction & Motion State Preview Strip -->
+      <aside aria-label="Interaction state previews" class="mt-gutter-2xl pt-gutter-2xl border-t border-outline-variant/60">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">INTERACTION &amp; MOTION SPECIFICATION</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Card State Choreography</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Side-by-side comparison of resting and active hover states: 1.05x image zoom, darkened chocolate scrim, title lift, and champagne-gold arrow fill.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <!-- State 1: Resting State -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Resting State</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Default editorial framing</span>
+            </div>
+            <div class="relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 aspect-[16/10]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAs6-o-jqgxpz-iP-FMcmdiHQnZlj5qZTq1J7EdsG7buSX0iuwnzqlPb-Et_8wRnQ409XzmSFUSxqel80r0lUJL5oDN6G1Fvn24rVtKD1K6eu1mu-eJNEKYFOMJ0F3A11AcGeI8TMXjqFup8Cbl_yaj0IQ-ap2ds3xHqEQSK0NDBRwoiEX5kGwElYtvEAPO8yNZ6uitJJEQdQZ6ZOc6WfekYpyHN3qg9gLoHt14R1lhVHh3" alt="Resting state preview" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="51059248f39287e9===../../images/cat_cakes.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-40% to-transparent"></div>
+              <div class="relative z-10 p-gutter-lg text-soft-ivory">
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-wide text-soft-ivory">CAKES</h4>
+                <div class="mt-gutter-sm pt-gutter-sm border-t border-champagne-gold/40 flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold">Explore</span>
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold/60 text-champagne-gold">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 2: Active Hover State -->
+          <div class="bg-surface-container-low border border-champagne-gold/70 rounded-sm p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Hover / Focus State</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1.05x zoom · Gold accent · Arrow fill</span>
+            </div>
+            <div class="preview-hover-active luxury-card-shadow is-hovered relative flex flex-col justify-end overflow-hidden rounded-sm bg-deep-chocolate border border-champagne-gold aspect-[16/10]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAs6-o-jqgxpz-iP-FMcmdiHQnZlj5qZTq1J7EdsG7buSX0iuwnzqlPb-Et_8wRnQ409XzmSFUSxqel80r0lUJL5oDN6G1Fvn24rVtKD1K6eu1mu-eJNEKYFOMJ0F3A11AcGeI8TMXjqFup8Cbl_yaj0IQ-ap2ds3xHqEQSK0NDBRwoiEX5kGwElYtvEAPO8yNZ6uitJJEQdQZ6ZOc6WfekYpyHN3qg9gLoHt14R1lhVHh3" alt="Hover state preview" class="hover-zoom-target absolute inset-0 w-full h-full object-cover" data-stitch-original-src="51059248f39287e9===../../images/cat_cakes.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/75 via-45% to-transparent"></div>
+              <div class="hover-scrim-target absolute inset-0 bg-deep-chocolate/25"></div>
+              <div class="hover-frame-target absolute inset-gutter-sm border border-champagne-gold/85 pointer-events-none"></div>
+              <div class="relative z-10 p-gutter-lg text-soft-ivory">
+                <h4 data-design-text-token="title-lg" class="hover-title-target font-title text-title-lg uppercase tracking-wide text-soft-ivory">CAKES</h4>
+                <div class="mt-gutter-sm pt-gutter-sm border-t border-champagne-gold flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-champagne-gold">Explore</span>
+                  <span class="hover-arrow-target inline-flex items-center justify-center w-8 h-8 rounded-full border border-champagne-gold text-deep-chocolate bg-champagne-gold">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var section = document.getElementById('showcase-section');
+      var replayBtn = document.getElementById('replay-entrance-btn');
+
+      if (replayBtn && section && !prefersReduced) {
+        replayBtn.addEventListener('click', function () {
+          section.classList.add('is-replaying');
+          void section.offsetWidth;
+          section.classList.remove('is-replaying');
+        });
+      }
+
+      if (prefersReduced) return;
+
+      var cards = document.querySelectorAll('[data-parallax-speed]');
+      var ticking = false;
+
+      function updateParallax() {
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        cards.forEach(function (card) {
+          var speed = parseFloat(card.getAttribute('data-parallax-speed')) || 0;
+          var offset = Math.round(scrollY * speed * -10) / 10;
+          card.style.transform = 'translate3d(0, ' + offset + 'px, 0)';
+        });
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+
+</body></html>

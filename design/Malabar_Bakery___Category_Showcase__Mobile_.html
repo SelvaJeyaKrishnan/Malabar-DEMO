@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malabar Bakery — Luxury Category Showcase (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ebba4334105f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-chocolate': '#2B160F',
+        'warm-cream': '#F7EFE5',
+        'champagne-gold': '#D9AC55',
+        'cocoa-taupe': '#8B7465',
+        'soft-ivory': '#FFF9F0',
+        'warm-ivory': '#F7F1E8',
+        'soft-cream': '#EFE4D5',
+        'chocolate-brown': '#2B1A14',
+        'deep-cocoa': '#40271D',
+        'hero-gold': '#C6A46A',
+        'hero-gold-ink': '#8A661A',
+        'warm-taupe': '#A58C7A',
+        'charcoal': '#292522',
+        'warm-charcoal': '#292522',
+        'white': '#FFFFFF',
+        'primary': '#2B160F',
+        'on-primary': '#FFF9F0',
+        'secondary': '#D9AC55',
+        'on-secondary': '#2B160F',
+        'surface': '#F7EFE5',
+        'on-surface': '#2B160F',
+        'surface-container-low': '#FFF9F0',
+        'surface-container': '#E9E1D8',
+        'on-surface-variant': '#685C58',
+        'outline': '#8B7465',
+        'outline-variant': '#D4C3BE',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['68px', { lineHeight: '74px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '450ms',
+        'image-zoom': '900ms',
+        'surface-enter': '850ms',
+        'clip-reveal': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+        'clip-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'clip-reveal': 'cubic-bezier(0.19, 1, 0.22, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes eyebrowReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes headlineRise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardClipReveal {
+      from {
+        opacity: 0;
+        clip-path: inset(8% 0 0 0);
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
+      }
+    }
+
+    .anim-eyebrow { animation: eyebrowReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .anim-headline { animation: headlineRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .anim-description { animation: eyebrowReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+    .anim-card { animation: cardClipReveal 900ms cubic-bezier(0.19, 1, 0.22, 1) both; }
+
+    .anim-delay-1 { animation-delay: 220ms; }
+    .anim-delay-2 { animation-delay: 320ms; }
+    .anim-delay-3 { animation-delay: 420ms; }
+    .anim-delay-4 { animation-delay: 520ms; }
+    .anim-delay-5 { animation-delay: 620ms; }
+    .anim-delay-6 { animation-delay: 720ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-eyebrow,
+      .anim-headline,
+      .anim-description,
+      .anim-card {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-chocolate-brown antialiased overflow-x-hidden">
+  <main class="min-h-screen bg-warm-ivory">
+    <section aria-labelledby="collection-heading-mobile" class="px-gutter-md py-gutter-2xl">
+      <!-- Mobile Editorial Introduction -->
+      <header class="mb-gutter-xl pb-gutter-lg border-b border-outline-variant/60">
+        <div class="anim-eyebrow flex items-center gap-gutter-sm mb-gutter-sm">
+          <span class="block w-6 h-px bg-champagne-gold" aria-hidden="true"></span>
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">EXPLORE OUR COLLECTION</span>
+        </div>
+
+        <h2 id="collection-heading-mobile" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="anim-headline font-display text-display-lg-mobile text-on-surface text-balance mb-gutter-sm">Something <em class="italic font-medium text-deep-chocolate">Delightful</em> for Every Craving</h2>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="anim-description font-body text-body-md text-on-surface-variant text-pretty">Explore our carefully prepared bakery favourites, made to bring a little more sweetness to every day.</p>
+      </header>
+
+      <!-- Two-Column Touch-Friendly Grid (No Hover-Only Info, Zero Horizontal Overflow) -->
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+
+        <!-- 1. CAKES (Featured Prominence with Gold Hairline & Signature Badge) -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=cakes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-1 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-champagne-gold/80 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAs6-o-jqgxpz-iP-FMcmdiHQnZlj5qZTq1J7EdsG7buSX0iuwnzqlPb-Et_8wRnQ409XzmSFUSxqel80r0lUJL5oDN6G1Fvn24rVtKD1K6eu1mu-eJNEKYFOMJ0F3A11AcGeI8TMXjqFup8Cbl_yaj0IQ-ap2ds3xHqEQSK0NDBRwoiEX5kGwElYtvEAPO8yNZ6uitJJEQdQZ6ZOc6WfekYpyHN3qg9gLoHt14R1lhVHh3" alt="Dark chocolate ganache celebration cake" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="51059248f39287e9===../../images/cat_cakes.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-between p-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm italic px-gutter-sm py-gutter-xs rounded-sm bg-deep-chocolate/90 border border-champagne-gold/60 text-champagne-gold">Signature</span>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/70 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">CAKES</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">Rich, beautifully crafted cakes.</p>
+          </div>
+        </a>
+
+        <!-- 2. BISCUITS & COOKIES -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=biscuits" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-2 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa1R8jwskKehabbctz3tmLKSKIU2_MaS9VMRTd9E-CKXvVCch1UTtHNKIJcz10ZFNhwGsNDs-PWoqMuKlS43m6bIPyxBXHNX7KV5qdO6915v7l_cQbgvR1nGPogGY_rp-wvEpyPaZ4Oxv45inseZfV50sn-5EhA68X0uMPDjTdPnBkHsgK9PAjtaCH298FIfXhdCJ9QsQ1BUJugNr77ZsA-bj7Be5PTnWeU4oMLm5OadlDqwWdmA" alt="Artisanal butter sables and pistachio biscuits" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="96f5af053bdc275b===../../images/cat_biscuits.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-end p-gutter-md">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/60 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">BISCUITS &amp; COOKIES</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">Little moments of homemade happiness.</p>
+          </div>
+        </a>
+
+        <!-- 3. SNACKS & SAVOURIES -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=snacks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-3 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ7DW7lS61zQxEFh5fta0vrMSTlZDzPIN5GGUJx0CHrCup89poQDN-iMNVeUHO2zqmJsjPMkMy0igKJlcgZt-ZdDqkM5xK0cUlJjQVMNR_8KsxO8zb7eZGfX8CXLwBnl1TFECW5zrNAfULtu4Z-z2q_1uMC4PLlqiXZ-SU5_cEFf8m_C-RuTK2D9oZvoHeT7C3srzKJIoUDi3NcLWFvE1bllyRoGz15onVzd_zN-azHqYbAGg" alt="Flaky golden puff pastry twists and savoury galettes" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="7302086fcbff74b9===../../images/cat_snacks.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-end p-gutter-md">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/60 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">SNACKS &amp; SAVOURIES</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">Crispy, flavourful and freshly prepared.</p>
+          </div>
+        </a>
+
+        <!-- 4. BREAD & BUNS -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=bread" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-4 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQlLZ5uVkRQ1Qw6jrfhLayhhynybDMLhyj8CCCKb-iVF9aKKTsUu_8VcsZokxgNWLOIbr76rKBpYj1rpY2FzABnaBgnMP4Alek4h5FZsCnabsxgKfCfyd9DPRKUz4urQ8K9xQRuKMYP8mCzKVCx3pBMYH4StSfKi5F46vsz-6144w2TiQvWbn40GzZZwMNgRH9Roa4eZgl60opGmlKPelqdhNndaZMFs3U-XTXi51IdpHC5A" alt="Crusty sourdough boules and golden brioche buns" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="0a1a373c1acb1910===../../images/cat_bread.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-end p-gutter-md">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/60 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">BREAD &amp; BUNS</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">Freshly baked everyday favourites.</p>
+          </div>
+        </a>
+
+        <!-- 5. BEVERAGES -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=beverages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-5 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIkYPA1ELQItujQC-Ye84e-eusKiyvj783RBpn9v7IZvKGhDAIJ1WUX7nihAYbqg_ngwNOfZ322DgGPn0BQg0Mw0XYEHlYU7ZC9hxYiiFw3vMXS6swfceAzC9Plmptt7kRTSoBY2NZOoiGjb2c4M8EtmZDm73hnCJf5w-ovl1l5mAy5DiO_G6OtTaaAvj7qbAr00tWDOsOeD9fXySVU8uzBl8yOHjkSAKO9UzsFsjXqHaCWP2LNmNX" alt="Artisanal iced latte and velvety hot chocolate" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="998f5af0e1d870d3===../../images/cat_beverages.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-end p-gutter-md">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/60 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">BEVERAGES</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">A refreshing moment in every sip.</p>
+          </div>
+        </a>
+
+        <!-- 6. ICE CREAMS -->
+        <a href="../product-listing-mobile/ProductListingMobile.html?category=icecreams" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="anim-card anim-delay-6 group relative flex flex-col justify-between overflow-hidden rounded-sm bg-deep-chocolate border border-outline-variant/50 min-h-[268px] active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdTo57zGM7xpZf9y81Pi9fUofoa5buMT6VGIZWa2c63cfJSdqyD0XPB3WcO_BD6KN9HjqDWNLtUx5j27MVGUu717I6rfwC8EVZNgDbb7NjkPpqNtsRzsq5p0yNltioDo6eZqTXhu7Wv60j4nSL6a7PMP50kkWtF_5WUXKim239-yR5GxhHk5ciI_oJ_Y9DsLFDC36wS2263YuOEwXrF6BWkS5MTDJO7kYXhVN2J0C78rXqW5MShGiC" alt="Artisanal Madagascar vanilla and dark chocolate gelato" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="1274307bc2214d7f===../../images/cat_icecreams.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-chocolate via-deep-chocolate/65 via-35% to-transparent"></div>
+
+          <div class="relative z-10 flex items-center justify-end p-gutter-md">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deep-chocolate/80 border border-champagne-gold/60 text-champagne-gold">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 p-gutter-md text-soft-ivory">
+            <h3 data-design-text-token="body-md" class="font-title text-body-md font-semibold uppercase tracking-normal text-soft-ivory leading-snug">ICE CREAMS</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-ivory/90 mt-gutter-xs">A little scoop of happiness.</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
